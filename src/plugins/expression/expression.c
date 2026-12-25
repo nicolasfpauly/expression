@@ -1,4 +1,4 @@
-/* HK 3.4 beta 24 only. Stock T2 check follows HK latch, pass-through
+/* HK 3.4 beta 25 NFP490 Classic. Stock T2 check follows HK latch, pass-through
    play/porta scaling follows Sampler+. GPL-3.0-or-later */
 #include "ui.h"
 extern volatile uint8_t kn_kbarea_shown;
@@ -11,6 +11,7 @@ static int standard(void){
 static volatile int flip;
 static int rem;
 #include "bend.h"
+#include "drum.h"
 static int fine,white;
 static void change_span(int n){
  span=n<1?1:n>24?24:n;
@@ -20,6 +21,8 @@ static void change_span(int n){
 static void boot(int id,int32_t arg){
  (void)arg;
  if(id==OP1_EV_BOOT_DONE){
+  kc_load();
+  kc_ready=op1_drum_bus_hook(kc_bus)==0;
   int n=op1_setting_get("expression","range",12);
   span=n>=1&&n<=24?n:12;
  }
@@ -30,6 +33,7 @@ static void boot(int id,int32_t arg){
  if(id==OP1_EV_BOOT_DONE) flip=op1_setting_get("expression","arrows",0)==1;
 }
 static int input_ex(const op1_input *e){
+ if(drum_input(e))return 1;
  int c=e->code;
  if(e->type==OP1_IN_KEY && (c==0x24 || c==0x25)){
    volatile unsigned char *a=&held_arrow[c-0x24];
@@ -73,6 +77,7 @@ static int input_ex(const op1_input *e){
  return 0;
 }
 static void draw_ex(void *r,int32_t screen){
+ if(r&&drum_page(MODE,screen,SH)){drum_draw(r);return;}
  if(!r||screen!=40||!SH||MODE||kn_kbarea_shown||!standard())return;
  const volatile int16_t *w=op1_t2_words(OP1_SCREEN_SLOT);
  static const char *const pm[]={"POLY","MONO","LEGATO","UNISON"};

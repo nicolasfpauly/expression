@@ -1,6 +1,27 @@
 # Expression
 
-OP-1 original · Hundekraft 3.4 beta 25 · NFP 4.9.0 · 3
+OP-1 original · Hundekraft 3.4 beta 25 · NFP 4.9.0 Classic · v4
+
+## Drum expression
+
+Select **T2** on a classic sampled drum kit and hold **Shift**. Play a pad to select it. The white outline follows the selected pad. A centre dot marks every key in its choke group, including the selected key.
+
+<img src="images/drum.png" alt="One Shot, Mono, choke group 2, 24 ms fade. Pad 08 is outlined and pads 04, 08 and 11 share a dot." width="640">
+
+| Encoder | Turn | Press |
+| --- | --- | --- |
+| Blue · Mode | Gate, One Shot, Loop | Cycle mode |
+| Green · Polyphony | Poly or Mono | Toggle same-pad retrigger behaviour |
+| White · Choke | Off or group 1–4 | Cycle groups |
+| Orange · Choke Time | 0–100 ms | Reset to 0 ms |
+
+Put open and closed hi-hats in the same group. Set 24 ms on the open hat to give it a short tail when the closed hat plays. The time belongs to the pad being cut. Mono uses the same fade when a pad retriggers itself. Zero uses the native gate release. Timing is approximate, in 64-sample blocks at 44.1 kHz. Simultaneous hits in one group favour the highest voice index.
+
+Mode edits the regular kit parameter. Polyphony, group and time are local to each of the 24 pads in each of the eight slots. They stay when you replace a kit in the same slot and do not travel with an exported preset. Designed for classic sampled kits, without Drum+ or Sampler+. DBox and synthesised kits are excluded.
+
+**Upgrading** · Replace Keyvel v8 with [Keyvel v9](https://github.com/nicolasfpauly/keyvel) before installing Expression v4 to avoid two choke handlers. The existing v8 group settings are reused. Expression also works without Keyvel. Host tests cover group logic and fade steps. Audio timing and gestures still need verification on the OP-1.
+
+## Synth expression
 
 Hold **Shift on T2** to choose what the arrow keys do. On a compatible synth, set Arrows to Pitch for bends without holding Shift. Shift + arrows then changes octave.
 
@@ -28,7 +49,7 @@ Host previews use example settings and OG UI Rounded V5 on a 320 × 160 grid.
 
 [expression.knl](dist/expression.knl)
 
-Use a synth with the standard T2 envelope page. Custom T2 pages may handle these controls themselves. This is the Expression 3 build from the NFP keyboard experiments, rebuilt against the beta 25 tree.
+For synth controls use the standard T2 envelope page. Custom T2 pages may handle these controls themselves.
 
 These are experimental builds for the original OP-1. Keep a copy of your previous plugin before replacing it. In [Qennel](https://github.com/nicolasfpauly/Qennel), apply the selected file or files, restart and check that each one is loaded. Compatibility with unmodified Hundekraft is unverified.
 
@@ -43,6 +64,10 @@ export PYTHON=python3.14
 ./build.sh
 shasum -a 256 -c SHA256SUMS
 ```
+
+## Host test
+
+`cc -Isrc tests/choke.c -o /tmp/expression-test && /tmp/expression-test`
 
 ## Credits
 
