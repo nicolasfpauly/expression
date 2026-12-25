@@ -67,25 +67,58 @@ static void drum_draw(void *r){
    g?digits3(group,g):"OFF",time};
  kb_cover(r);
  for(int i=0;i<4;i++){
-  kb_tset(&tx[i],15,names[i],kb_lane[i]);
-  kb_tset(&tx[i+4],15,i&&!kc_ready?"N/A":vals[i],kb_lane[i]);
-  kb_tdraw(r,&tx[i],21<<10,(9+i*23)<<10);
-  kb_tdraw(r,&tx[i+4],202<<10,(9+i*23)<<10);
+  kb_tset(&tx[i],14,names[i],kb_lane[i]);
+  kb_tset(&tx[i+4],14,i&&!kc_ready?"N/A":vals[i],kb_lane[i]);
+  kb_tdraw(r,&tx[i],21<<10,(5+i*20)<<10);
+  kb_tdraw(r,&tx[i+4],202<<10,(5+i*20)<<10);
  }
- /* Two F-to-E octaves. Outline = selected. Centre mark = same group. */
- int white_key=0;
+ /* Qatsi art/source.json, paths 5..52, revision 2e71e51d.
+    Outer bounds and black-key centres in hundredths, original 5-unit lift.
+    Native roundrect primitives keep all three panel sizes in the same layout. */
+ static const int16_t keys[24][3]={
+  {1150,2962,0},
+  {1150,4038,3311},
+  {3302,5114,0},
+  {4377,6190,5463},
+  {5453,7266,0},
+  {6529,9417,7256},
+  {7605,9417,0},
+  {9720,11533,0},
+  {9720,12608,11880},
+  {11870,13682,0},
+  {12940,15828,13667},
+  {14020,15832,0},
+  {16133,17946,0},
+  {16133,19022,18294},
+  {18280,20093,0},
+  {19360,21173,20446},
+  {20440,22253,0},
+  {21510,24398,22237},
+  {22590,24403,0},
+  {24700,26512,0},
+  {24700,27588,26860},
+  {26850,28662,0},
+  {27930,30818,28657},
+  {29000,30812,0}
+ };
+ static const uint8_t dim[]={76,73,96,255};
  for(int i=0;i<24;i++){
-  int black=!kb_white_pc((i+5)%12);
-  int x=20+white_key*20-(black?8:0),y=black?104:120;
-  if(!black)white_key++;
-  int w=black?16:18,h=black?13:23;
+  int x=(keys[i][0]+50)/100,w=(keys[i][1]+50)/100-x;
+  int black=keys[i][2]!=0,mid=black?(keys[i][2]+50)/100:x+w/2;
+  int y=black?84:105,h=black?18:40;
   int peer=g&&kc_groups[s][i]==g;
-  const uint8_t *fill=peer?kb_green:black?kb_dark:kb_grey;
-  if(i==p){
-   dbox_key(r,x-1,y-1,w+2,h+2,4,kb_white,kb_black);
-   dbox_key(r,x+1,y+1,w-2,h-2,3,kb_black,kb_white);
-   dbox_key(r,x+3,y+3,w-6,h-6,2,peer?kb_green:kb_blue,kb_black);
-  }else dbox_key(r,x,y,w,h,3,fill,kb_black);
-  if(peer)dbox_key(r,x+w/2-2,y+h/2-2,4,4,2,kb_black,kb_green);
+  const uint8_t *ink=peer?kb_green:i==p?kb_blue:dim;
+  int edge=i==p?2:1;
+  const uint8_t *rim=i==p?kb_white:ink;
+  dbox_key(r,x,y,w,h,2,rim,kb_black);
+  dbox_key(r,x+edge,y+edge,w-2*edge,h-2*edge,1,kb_black,rim);
+  if(black){
+   dbox_key(r,mid-6,87,12,12,6,ink,kb_black);
+   if(peer)dbox_key(r,mid-2,91,4,4,2,kb_black,ink);
+  }else{
+   dbox_key(r,mid-6,108,12,34,6,ink,kb_black);
+   if(!peer&&i!=p)dbox_key(r,mid-5,109,10,32,5,kb_black,ink);
+   if(peer)dbox_key(r,mid-2,123,4,4,2,kb_black,ink);
+  }
  }
 }
