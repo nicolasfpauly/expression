@@ -1,4 +1,4 @@
-/* Experimental synth arrow bend, HK 3.4 beta 24 only.
+/* Experimental synth arrow bend, HK 3.4 beta 25.
    Voice target layout from Hundekraft kennel/kn_tune.c, TN_TARGET[6].
    Alter live voice targets only, never the tuning table or the preset.
    GPL-3.0-or-later */

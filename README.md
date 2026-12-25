@@ -1,6 +1,6 @@
 # Expression
 
-OP-1 original · Hundekraft 3.4 beta 25 · NFP 4.9.0 Classic · v6
+OP-1 original · Hundekraft 3.4 beta 25 (standard) · v6
 
 ## Drum choke groups
 
@@ -19,7 +19,7 @@ Try assigning open and closed hi-hats to the same colour. Either hit fades the o
 
 Assignments and group bypass are stored per drum slot. Changing kits in that slot keeps the settings. No conversion, Drum+ or Sampler+ required. DBox and synthesised drums are excluded. Mode stays on the original drum page. Version 6 ignores the old mono and time settings without erasing them.
 
-**Upgrading** · If you use Keyvel v8, upgrade to [Keyvel v9](https://github.com/nicolasfpauly/keyvel) to avoid running two choke handlers. Existing group assignments are reused. Expression also works on its own.
+**Upgrading** · If you use Keyvel v8, upgrade to [Keyvel v10](https://github.com/nicolasfpauly/keyvel) to avoid running two choke handlers. Existing group assignments are reused. Expression also works on its own.
 
 The drum screenshot comes from the same RGB565 drawing routine as the plugin with example assignments. Gestures and audio timing still need verification on hardware.
 
@@ -53,7 +53,9 @@ Synth previews use example settings and OG UI Rounded V5 on a 320 × 160 grid.
 
 For synth controls use the standard T2 envelope page. Custom T2 pages may handle these controls themselves.
 
-These are experimental builds for the original OP-1. Keep a copy of your previous plugin before replacing it. In [Qennel](https://github.com/nicolasfpauly/Qennel), apply the selected file or files, restart and check that each one is loaded. Compatibility with unmodified Hundekraft is unverified.
+These are experimental builds for the original OP-1. Keep a copy of your previous plugin before replacing it. In [Qennel](https://github.com/nicolasfpauly/Qennel), apply the selected file or files, restart and check that each one is loaded.
+
+Built with the standard Hundekraft 3.4 beta 25 SDK (release `8aeda7d67585af3d`). No NFP firmware required. Host checks passed for loading, relocation and validation against the standard core. Audio and gestures still need testing on an OP-1. Other betas are unverified.
 
 ## Build
 

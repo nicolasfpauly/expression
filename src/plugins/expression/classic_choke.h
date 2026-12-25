@@ -1,4 +1,4 @@
-/* NFP490 Classic, R246 DrumSampler only. GPL-3.0-or-later.
+/* standard HK, R246 DrumSampler only. GPL-3.0-or-later.
    Observe actual rendered hits, including sequenced ones. No patch writes.
    See kn_drum_declick.h (gate fade), sampedit.c and dp_voice.c (layout). */
 #ifndef KC_TEST

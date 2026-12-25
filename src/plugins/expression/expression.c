@@ -1,4 +1,4 @@
-/* HK 3.4 beta 25 NFP490 Classic. Stock T2 check follows HK latch, pass-through
+/* Standard HK 3.4 beta 25. Stock T2 check follows HK latch, pass-through
    play/porta scaling follows Sampler+. GPL-3.0-or-later */
 #include "ui.h"
 extern volatile uint8_t kn_kbarea_shown;

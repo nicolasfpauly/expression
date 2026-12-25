@@ -1,4 +1,4 @@
-/* NFP490 Classic DrumSampler. GPL-3.0-or-later. */
+/* standard HK DrumSampler. GPL-3.0-or-later. */
 #include "classic_choke.h"
 #ifndef KC_TEST
 #define LAST_DRUM (*(volatile int *)0xFF801044)
