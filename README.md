@@ -22,7 +22,7 @@ Turn white back to Octave for the usual arrow behaviour. Hold Shift while playin
 
 While holding Shift on T2, turn orange to set the bend range from 1 to 24 semitones. Press the white encoder with Shift held to reset the range to 12.
 
-Host previews use example settings and an approximation of the device font.
+Host previews use example settings and OG UI Rounded V5 on a 320 × 160 grid.
 
 ## Install
 
