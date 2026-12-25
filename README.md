@@ -1,25 +1,27 @@
 # Expression
 
-OP-1 original · Hundekraft 3.4 beta 25 · NFP 4.9.0 Classic · v5
+OP-1 original · Hundekraft 3.4 beta 25 · NFP 4.9.0 Classic · v6
 
-## Drum expression
+## Drum choke groups
 
-Select **T2** on a classic sampled drum kit and hold **Shift**. Play a pad to select it. The keyboard uses [Qatsi’s 24-key artwork](https://github.com/nicolasfpauly/qatsi/blob/2e71e51d27babf8c98d53f74ed466e9750899a5e/art/source.json), redrawn with native shapes. The white outline follows the selected pad. A centre dot marks every key in its choke group, including the selected key.
+On a classic sampled kit, open **T2** and hold **Shift**. Release Shift to return to the regular page.
 
-<img src="images/drum.png" alt="One Shot, Mono, choke group 2, 24 ms fade. Pad 08 is outlined and pads 04, 08 and 11 share a dot." width="640">
+<img src="images/drum.png" alt="A 24-pad keyboard with F3 selected. Free pads have grey outlines. Filled pads belong to one of four choke groups." width="640">
 
 | Encoder | Turn | Press |
 | --- | --- | --- |
-| Blue · Mode | Gate, One Shot, Loop | Cycle mode |
-| Green · Polyphony | Poly or Mono | Toggle same-pad retrigger behaviour |
-| White · Choke | Off or group 1–4 | Cycle groups |
-| Orange · Choke Time | 0–100 ms | Reset to 0 ms |
+| Blue | Move the selection through the 24 pads without playing them | Unassign this pad or restore its last group for this session. A new pad starts in blue. |
+| Green | Choose OFF, blue, green, white or orange | Bypass or resume the selected group. Bypassed pads dim. |
 
-Put open and closed hi-hats in the same group. Set 24 ms on the open hat to give it a short tail when the closed hat plays. The time belongs to the pad being cut. Mono uses the same fade when a pad retriggers itself. Zero uses the native gate release. Timing is approximate, in 64-sample blocks at 44.1 kHz. Simultaneous hits in one group favour the highest voice index.
+Playing a pad also selects it. The outer rectangle only indicates selection. An empty grey outline means no assignment. White and orange encoders are reserved while the overlay is open.
 
-Mode changes the original OP-1 kit’s playback mode. The Mono / Poly switch is an Expression addition for repeated hits on the same pad. It does not set the voice count for the whole kit. Polyphony, group and time are local to each of the 24 pads in each of the eight slots. They stay when you replace a kit in the same slot and do not travel with an exported preset. Designed for classic sampled kits, without Drum+ or Sampler+. DBox and synthesised kits are excluded.
+Try assigning open and closed hi-hats to the same colour. Either hit fades the other pad over approximately 50 ms. Repeated hits of the same pad do not choke one another. When several pads in one group trigger in the same audio block, the highest voice index wins.
 
-**Upgrading** · Replace Keyvel v8 with [Keyvel v9](https://github.com/nicolasfpauly/keyvel) before installing Expression v5 to avoid two choke handlers. The existing v8 group settings are reused. Expression also works without Keyvel. Host tests cover group logic and fade steps. Audio timing and gestures still need verification on the OP-1.
+Assignments and group bypass are stored per drum slot. Changing kits in that slot keeps the settings. No conversion, Drum+ or Sampler+ required. DBox and synthesised drums are excluded. Mode stays on the original drum page. Version 6 ignores the old mono and time settings without erasing them.
+
+**Upgrading** · If you use Keyvel v8, upgrade to [Keyvel v9](https://github.com/nicolasfpauly/keyvel) to avoid running two choke handlers. Existing group assignments are reused. Expression also works on its own.
+
+The drum screenshot comes from the same RGB565 drawing routine as the plugin with example assignments. Gestures and audio timing still need verification on hardware.
 
 ## Synth expression
 
@@ -43,7 +45,7 @@ Turn white back to Octave for the usual arrow behaviour. Hold Shift while playin
 
 While holding Shift on T2, turn orange to set the bend range from 1 to 24 semitones. Press the white encoder with Shift held to reset the range to 12.
 
-Host previews use example settings and OG UI Rounded V5 on a 320 × 160 grid.
+Synth previews use example settings and OG UI Rounded V5 on a 320 × 160 grid.
 
 ## Install
 
@@ -68,6 +70,13 @@ shasum -a 256 -c SHA256SUMS
 ## Host test
 
 `cc -Isrc tests/choke.c -o /tmp/expression-test && /tmp/expression-test`
+
+Recreate the drum preview with ImageMagick and a C compiler. Optional preview arguments are panel width (320, 376 or 400), zero-based pad index and bypass mask (bits 1–4).
+
+```sh
+cc -Isrc tests/preview.c -o /tmp/expression-preview
+/tmp/expression-preview 320 0 | magick ppm:- -strip images/drum.png
+```
 
 ## Credits
 

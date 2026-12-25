@@ -28,7 +28,7 @@ static void boot(int id,int32_t arg){
  }
  if(id==OP1_EV_NOTES_RESET||id==OP1_EV_MODE){
   for(int i=0;i<2;i++)if(held_arrow[i]==2)held_arrow[i]=3;
-  fine=rem=0;
+  previous=-1;fine=rem=0;
  }
  if(id==OP1_EV_BOOT_DONE) flip=op1_setting_get("expression","arrows",0)==1;
 }

@@ -10,11 +10,29 @@ static uint32_t voices[12][5];
 #define KC_OBJ(s) (100u+(s))
 #define KC_V(i) voices[i]
 #define KC_PAD(i) pads[i]
-static int op1_setting_get(char *f,char *k,int d){return db[k[0]=='d'][k[2]-48][k[3]-48];}
-static void op1_setting_set_later(char *f,char *k,int d){db[k[0]=='d'][k[2]-48][k[3]-48]=d;}
+static int op1_setting_get(char *f,char *k,int d){return db[k[1]=='b'][k[2]-48][k[1]=='b'?0:k[3]-48];}
+static void op1_setting_set_later(char *f,char *k,int d){db[k[1]=='b'][k[2]-48][k[1]=='b'?0:k[3]-48]=d;}
 #define KC_ACTIVE(i) 1
 #define KC_VEL(i) vel[i]
-#include "plugins/expression/classic_choke.h"
+typedef struct {int type,code,pressed,mode,screen,shift,delta;} op1_input;
+enum {OP1_IN_KEY,OP1_IN_KNOB};
+int last,kn_kbarea_shown;
+#define LAST_DRUM last
+int op1_drum_synth_patch_busy(void){return 0;}
+void op1_drum_select_key(int p){last=p;}
+void op1_screen_redraw(void){}
+int op1_panel_rows(void*r){return 320;}
+void kb_cover(void*r){}
+#include "plugins/expression/drum.h"
+static void turn(int k,int delta){
+ op1_input e={OP1_IN_KNOB,k,0,1,23,1,delta};
+ assert(drum_input(&e));
+}
+static void press(int k){
+ op1_input e={OP1_IN_KEY,k+0x3b,1,1,23,1,0};
+ assert(drum_input(&e));e.pressed=e.shift=0;assert(drum_input(&e));
+}
+
 static void voice(int i,int p,int blocks){
  vel[i]=32000;pads[i]=p;voices[i][0]=0x0190FAC4;voices[i][1]=KC_OBJ(slot);voices[i][3]=2;voices[i][4]=blocks;
 }
@@ -35,26 +53,26 @@ int main(void){
   voice(4,0,9);voices[4][0]=0;voice(5,25,1);voice(6,0,1);voices[6][3]=0;
   kc_group(slot,0,a);kc_group(slot,1,b);
   kc_bus(0,64);
-  assert(voices[0][3]==(a&&a==b?0:2));
-  for(int i=1;i<=5;i++)assert(voices[i][3]==2);
- }
- voice(0,0,1);voice(1,1,1);kc_bus(0,64);assert(!voices[0][3]&&voices[1][3]);
- memset(voices,0,sizeof voices);
- set_extra(slot,0,1,0);voice(0,0,4);voice(1,0,1);kc_bus(0,64);
- assert(!voices[0][3]&&voices[1][3]);
- for(int t=1;t<=100;t++){
-  set_extra(slot,0,0,t);kc_load();assert(ms[slot][0]==t);
-  voice(0,0,7);voice(1,1,1);
-  int blocks=0,last=32000;
-  while(voices[0][3]&&blocks<100){
-   kc_bus(0,64);assert(vel[0]<=last&&vel[0]>=0);last=vel[0];
-   blocks++;voices[0][4]++;voices[1][4]++;
+  int stop=a&&a==b;
+  assert((vel[0]<32000)==stop);
+  for(int i=1;i<=5;i++)assert(vel[i]==32000);
+  for(int b=1;b<33;b++){
+   int old=vel[0];voices[0][4]++;voices[1][4]++;kc_bus(0,64);
+   assert(vel[0]<=old);
   }
-  int want=(t*441+320)/640-1;
-  assert(blocks==(want>1?want:1));
+  assert((voices[0][3]==0)==stop);
  }
- voice(0,0,7);voice(1,1,1);kc_bus(0,64);assert(vel[0]<32000);
+ memset(voices,0,sizeof voices);
+ voice(0,0,1);voice(1,1,1);kc_bus(0,64);assert(vel[0]<32000&&vel[1]==32000);
  voice(0,2,1);voices[1][4]++;kc_bus(0,64);assert(vel[0]==32000);
- kc_ready=0;voice(0,0,9);kc_bus(0,64);assert(voices[0][3]==2);
- puts("PASS 192 assignments, 25 group pairs, same pad, slot isolation, non-sampler, simultaneous hits, disabled hook, mono, 100 fade times, steal");
+ for(int i=1;i<=24;i++){turn(0,1024);assert(last==i%24);}
+ turn(0,-1024);assert(last==23);turn(0,1024);
+ turn(1,-8192);assert(!kc_groups[slot][0]);
+ for(int i=1;i<=4;i++){turn(1,1024);assert(kc_groups[slot][0]==i);}
+ press(0);assert(!kc_groups[slot][0]);press(0);assert(kc_groups[slot][0]==4);
+ press(1);assert(bypass_mask[slot]==16);kc_load();assert(bypass_mask[slot]==16);
+ voice(0,0,3);voice(1,1,1);kc_bus(0,64);assert(vel[0]==32000);
+ press(1);kc_bus(0,64);assert(vel[0]<32000);
+ assert(!drum_page(0,23,1)&&!drum_page(1,23,0)&&!drum_page(1,16,1));
+ puts("PASS slot persistence, group combinations, fade, steals, cursor, per-pad toggle and bypass");
 }
