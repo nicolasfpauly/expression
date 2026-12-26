@@ -19,7 +19,7 @@ Try assigning open and closed hi-hats to the same colour. Either hit fades the o
 
 Assignments and group bypass are stored per drum slot. Changing kits in that slot keeps the settings. No conversion, Drum+ or Sampler+ required. DBox and synthesised drums are excluded. Mode stays on the original drum page. Version 6 ignores the old mono and time settings without erasing them.
 
-**Upgrading** · If you use Keyvel v8, upgrade to [Keyvel v10](https://github.com/nicolasfpauly/keyvel) to avoid running two choke handlers. Existing group assignments are reused. Expression also works on its own.
+**Upgrading** · If you use Keyvel v8, upgrade to [Keyvel v10](https://github.com/nicolasfpauly/keyvel.knl) to avoid running two choke handlers. Existing group assignments are reused. Expression also works on its own.
 
 The drum screenshot comes from the same RGB565 drawing routine as the plugin with example assignments. Gestures and audio timing still need verification on hardware.
 
