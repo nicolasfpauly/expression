@@ -4,7 +4,7 @@ OP-1 original · Hundekraft 3.4 beta 25 (standard) · v6
 
 ## Drum choke groups
 
-On a classic sampled kit, open **T2** and hold **Shift**. Release Shift to return to the regular page.
+Hold **Shift** on T2 with a sampled kit.
 
 <img src="images/drum.png" alt="A 24-pad keyboard with F3 selected. Free pads have grey outlines. Filled pads belong to one of four choke groups." width="640">
 
@@ -55,7 +55,10 @@ For synth controls use the standard T2 envelope page. Custom T2 pages may handle
 
 These are experimental builds for the original OP-1. Keep a copy of your previous plugin before replacing it. In [Qennel](https://github.com/nicolasfpauly/Qennel), apply the selected file or files, restart and check that each one is loaded.
 
-Built with the standard Hundekraft 3.4 beta 25 SDK (release `8aeda7d67585af3d`). No NFP firmware required. Host checks passed for loading, relocation and validation against the standard core. Audio and gestures still need testing on an OP-1. Other betas are unverified.
+Built with the standard Hundekraft 3.4 beta 25 SDK (release `8aeda7d67585af3d`). Host checks passed for loading, relocation and validation against the standard core. Audio and gestures still need testing on an OP-1. Other betas are unverified.
+
+<details>
+<summary>Build and tests</summary>
 
 ## Build
 
@@ -80,6 +83,8 @@ cc -Isrc tests/preview.c -o /tmp/expression-preview
 /tmp/expression-preview 320 0 | magick ppm:- -strip images/drum.png
 ```
 
+</details>
+
 ## Credits
 
-Nicolas Franck Pauly · NFP. Based on Hundekraft and pcppcp’s op1r work. Independent project for the Teenage Engineering OP-1. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Nicolas Franck Pauly. Based on Hundekraft and pcppcp’s op1r work. Independent project for the Teenage Engineering OP-1. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
