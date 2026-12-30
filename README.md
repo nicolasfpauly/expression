@@ -2,7 +2,7 @@
 
 Pitch bend for synths and choke groups for drums.
 
-v6 · HK 3.4 beta 25 · OP-1 original
+v7 · HK 3.4 beta 30 · OP-1 original
 
 [Download expression.knl](dist/expression.knl?raw=true) · [Guide](https://nicolasfpauly.github.io/Qennel/knl/#expression)
 
@@ -18,7 +18,11 @@ Hold **Shift** on T2. Turn white to choose Pitch or Octave for the arrows. Shift
 
 Hold **Shift** on T2 with a sampled kit. Play a pad or turn blue to select it. Turn green to assign a group. Pads in the same group cut each other off over 50 ms.
 
-Click blue to clear or restore a pad. Click green to bypass or resume its group. [Drum screen](images/drum.png)
+Click blue to clear or restore a pad. Click green to bypass or resume its group.
+
+A 2 px coloured outline shows the choke group. Thin grey outlines mark unassigned pads. The outer rectangle selects one pad. Bypassed groups dim.
+
+<img src="images/drum.png" alt="Expression Drum with four outlined choke groups and F3 selected" width="640">
 
 ## Install
 
