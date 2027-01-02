@@ -1,8 +1,15 @@
 # Expression
 
+## Beta 35 review
+
+Original OP-1 · HK 3.4 beta 35 · Blackfin GCC 7.3.0. Local SDK checks only. Hardware testing pending.
+
+- [expression.knl](dist/expression.knl?raw=true) · 11,074 bytes of RAM
+
+
 Pitch bend for synths and choke groups for drums.
 
-v7 · HK 3.4 beta 30 · OP-1 original
+v7 · HK 3.4 beta 35 · OP-1 original
 
 [Download expression.knl](dist/expression.knl?raw=true) · [Guide](https://nicolasfpauly.github.io/Qennel/knl/#expression)
 
